@@ -11,3 +11,5 @@ dependencies = ["numpy", "sympy", "scipy", "mido", "matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+[project.scripts]
+funcsound = "funcsound.cli:main"
