@@ -1,5 +1,7 @@
 # funcsound
 
+![tests](https://github.com/katarzyn12/funcsound/actions/workflows/tests.yml/badge.svg)
+
 Бібліотека для перетворення графіків математичних функцій у звукові хвилі та музичні послідовності.
 
 ## Встановлення
