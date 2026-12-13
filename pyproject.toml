@@ -13,3 +13,5 @@ dependencies = ["numpy", "sympy", "scipy", "mido", "matplotlib"]
 where = ["src"]
 [project.scripts]
 funcsound = "funcsound.cli:main"
+[project.optional-dependencies]
+play = ["sounddevice"]
