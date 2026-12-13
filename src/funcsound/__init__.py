@@ -13,3 +13,4 @@ from .midi_io import write_midi
 from .plot import plot_curve_with_notes
 
 __version__ = "0.1.0"
+from .playback import play
