@@ -1,15 +1,93 @@
+"""Sample a formula on a uniform grid."""
+
 import numpy as np
+
+from .checks import _require_int, check_bounds
 from .parser import parse_function
 from .types import Curve
 
 
-def sample_function(expr, x_min, x_max, n=1000) -> Curve:
-    if x_min >= x_max:
-        raise ValueError("x_min має бути меншим за x_max")
-    if n < 2:
-        raise ValueError("n має бути не менше 2")
-    f = parse_function(expr)
-    x = np.linspace(x_min, x_max, n)
-    y = np.asarray(f(x), dtype=float) * np.ones_like(x)
-    y = np.nan_to_num(y, nan=0.0, posinf=0.0, neginf=0.0)
+@check_bounds('x_min', 'x_max')
+def sample_function(expr, x_min, x_max, n=1000):
+    """Evaluate an expression on ``n`` evenly spaced points.
+
+    Non-finite results, including divisions by zero inside the interval,
+    are rejected.
+
+    Parameters
+    ----------
+    expr : str
+        Expression in the variable ``x``.
+    x_min : float
+        Left endpoint of the interval.
+    x_max : float
+        Right endpoint of the interval.
+    n : int, optional
+        Number of samples. Must be at least 2.
+
+    Returns
+    -------
+    Curve
+        Arguments and function values.
+
+    Raises
+    ------
+    TypeError
+        If an argument has the wrong type.
+    ValueError
+        If the interval, sample count, or expression is invalid, or if the
+        expression is not finite on the whole grid.
+
+    Examples
+    --------
+    >>> curve = sample_function('x', 0, 2, 3)
+    >>> [float(value) for value in curve.y]
+    [0.0, 1.0, 2.0]
+    """
+    n = _require_int(n, 'n', minimum=2)
+    if float(x_min) >= float(x_max):
+        raise ValueError('x_min must be less than x_max')
+    fn = parse_function(expr)
+    x = np.linspace(float(x_min), float(x_max), n)
+    with np.errstate(divide='ignore', invalid='ignore', over='ignore'):
+        y = np.asarray(fn(x), dtype=float) * np.ones_like(x, dtype=float)
+    if y.shape != x.shape or not np.all(np.isfinite(y)):
+        raise ValueError('expression is not finite on this interval')
     return Curve(x, y)
+
+
+def iter_samples(expr, x_min, x_max, n=1000):
+    """Yield ``(x, y)`` pairs for an expression.
+
+    Parameters
+    ----------
+    expr : str
+        Expression in the variable ``x``.
+    x_min : float
+        Left endpoint of the interval.
+    x_max : float
+        Right endpoint of the interval.
+    n : int, optional
+        Number of samples. Must be at least 2.
+
+    Yields
+    ------
+    tuple of float
+        One sample position and its function value.
+
+    Raises
+    ------
+    TypeError
+        If an argument has the wrong type.
+    ValueError
+        If the expression cannot be sampled on the requested interval.
+
+    Examples
+    --------
+    >>> pairs = list(iter_samples('x', 0, 1, 2))
+    >>> pairs[0]
+    (0.0, 0.0)
+    """
+    curve = sample_function(expr, x_min, x_max, n)
+    for x_value, y_value in zip(curve.x, curve.y):
+        yield float(x_value), float(y_value)

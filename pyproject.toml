@@ -1,17 +1,42 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "funcsound"
-version = "0.1.0"
-description = "Перетворення графіків функцій у звук і музику"
+version = "0.2.0"
+description = "Sonify function graphs and real time series as waveforms, pitch sweeps, and MIDI"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["numpy", "sympy", "scipy", "mido", "matplotlib"]
+authors = [
+  { name = "Kateryna Nykytyuk" },
+  { name = "Koshlan Anna-Maria" },
+]
+dependencies = [
+  "numpy",
+  "sympy",
+  "scipy",
+  "mido",
+  "matplotlib",
+  "pandas",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+play = ["sounddevice"]
+dev = ["pytest"]
+
+[project.scripts]
+funcsound = "funcsound.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-[project.scripts]
-funcsound = "funcsound.cli:main"
-[project.optional-dependencies]
-play = ["sounddevice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/funcsound"]
+addopts = "--doctest-modules"

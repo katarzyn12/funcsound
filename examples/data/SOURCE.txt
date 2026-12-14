@@ -1,0 +1,10 @@
+BTCUSDT 30-minute spot candles, Binance.
+Snapshot: 2017-08-17 04:00:00 UTC through 2026-12-14 18:00:00 UTC, 163242 closed bars.
+Downloaded from the public kline endpoint https://data-api.binance.vision/api/v3/klines
+symbol=BTCUSDT, interval=30m. The same history is published as monthly files at
+https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/30m/
+
+Daily minimum temperatures in Melbourne, Australia, 1981-1990.
+Source: Australian Bureau of Meteorology, via Jason Brownlee's dataset mirror
+https://github.com/jbrownlee/Datasets/blob/master/daily-min-temperatures.csv
+This smaller file is a test fixture. The coursework example uses the BTCUSDT series.
