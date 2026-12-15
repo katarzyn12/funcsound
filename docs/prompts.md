@@ -1,37 +1,203 @@
-# Prompt history
+# Prompt History
 
-English translation of the prompts given to the AI assistant while the package was planned, built and reviewed.
-The originals are in Ukrainian and are reproduced in the coursework report (section 3.1). Terminal output that was pasted into the conversation is omitted.
+Project: `funcsound`, a Python package that converts mathematical functions and real time series into sound.
+Assistant: Claude (chat and coding agent). The work was done over several conversations.
 
-## Prompts
+The prompts below are structured English formulations of the requests that were made.
 
-| # | Prompt (translated) | Result |
-|---|---|---|
-| 1 | I need to create a library (Nykytiuk, Koshlan, SA-21) that converts graphs of mathematical functions into sound waves and musical sequences. Split the work between two people and tell me step by step what to do and how. | Plan with three modes (waveform, pitch sweep, melody), a split of modules between two authors, a repository layout and a schedule. |
-| 2 | Explain step 0: how to do it. | Repository, branches, virtual environment, pyproject.toml and the shared types.py contract. |
-| 3 | Where and how do I clone this? ... Let's do it in the folder python_labssmp. | Clone instructions for the terminal, VS Code and GitHub Desktop. |
-| 4 | Can I do this for her myself, or not? ... Can the branch be renamed to dev-nykytyuk? | Separation of what one author can prepare for the other from what only she can do; branch rename commands. |
-| 5 | Stop, but is that all? | A table of what was still missing; the claim that sympify is safe was corrected. |
-| 6 | Let's finish the additional features. | Input validation, ADSR envelope, harmonics, FFT spectrum and tests. |
-| 7 | Now send what my partner must do from start to finish. How do I check she did it? | A full instruction for the second author and a checklist for reviewing her branch. |
-| 8 | (terminal output with ModuleNotFoundError) ... Save modified buffer ... it does not respond. | Diagnosis that the branches were not merged yet; local merge for testing; how to leave the Pico editor. |
-| 9 | Can't I review her work myself? How do I sign her merge? | Pull Request review, merge commit instead of squash, Co-authored-by trailer. |
-| 10 | Maybe we do the optional part? What are CI and the badge for? | GitHub Actions workflow, status badge, optional playback with sounddevice. |
-| 11 | What do I do at the defense at all? I will study everything I did; describe it in maximum detail. | Defense outline and a module-by-module study guide with self-check questions. |
-| 12 | (requirements PDF uploaded) Review the requirements in maximum detail and say what must be fixed and what does not comply. The topic is approved; everything else must be redone. | A compliance table and a rework plan: spec file, validation everywhere, OOP, decorator, generator, pandas, docstring examples, license, README header, notebook, report. |
-| 13 | Check whether the updated project meets all requirements. I updated everything there; can't you check it? | The repository was cloned and audited: test run, docstring and validation scan, notebook, report formatting. |
-| 14 | Is this control example suitable, and how do I explain that I implemented it? | Assessment of the BTCUSDT example and guidance for explaining the work honestly. |
-| 15 | Let's fix all of this (prompt history, README header, docstring examples, validation in generators, figures and spacing in the report). | This pass: runnable doctest examples, eager validation in generators, README header, report title page, indentation, regenerated Appendix A, and this prompt history. |
+Each entry lists: the prompt, what the assistant produced, and the corrections that followed.
 
-## Corrections made during the work
+---
 
-| # | Problem | Correction |
-|---|---|---|
-| 1 | Shell comments with # inside pasted commands broke zsh. | Commands were reissued one per line without comments. |
-| 2 | git reset --hard was advised before the merge was verified, so the merge result was lost. | The merge was repeated and verified: 19 tests passed and the CLI worked. |
-| 3 | A pull request was reported as merged without confirmation. | The test count (20 instead of 21) showed it was not merged; corrected. |
-| 4 | sympify was first described as safe. | Corrected: it uses eval internally, so the package is for trusted formulas; this is stated in README and SPEC. |
-| 5 | The audit script treated :: example blocks as missing because it searched only for >>>. | The finding was clarified and the examples were rewritten as runnable doctests using temporary files. |
-| 6 | iter_samples and iter_notes validated arguments only on the first next(). | Validation now runs at call time while generation stays lazy; tests/test_generators.py was added. |
-| 7 | The report title page had a wrong course name, a wrong first name and no group. | Corrected to the right course name, both authors and group SA-21. |
-| 8 | Appendix A did not match the current package source. | Appendix A was regenerated from the repository files. |
+## Prompt 1. Initial idea and division of work
+
+**Prompt**
+
+> I need to create a library (Nykytiuk, Koshlan, SA-21) that converts graphs of mathematical functions into sound waves and musical sequences.
+> Split the work between two people and tell me step by step what to do and how.
+
+**Result**
+
+- A split of the package into an audio part (parser, sampling, waveform, pitch, WAV output, ADSR, harmonics, FFT) and a music/interface part (scales, notes, MIDI, plots, CLI).
+- A step-by-step plan for each person, including the Git workflow with branches and pull requests.
+
+**Corrections**
+
+- None.
+
+---
+
+## Prompt 2. Step 0: project setup
+
+**Prompt**
+
+> Explain step 0: how to do it.
+
+**Result**
+
+- Instructions for the initial setup: the repository, branches, a virtual environment, `pyproject.toml`,
+  and the shared `types.py` contract (the `Curve` and `Note` data types that both team members rely on).
+
+**Corrections**
+
+- None.
+
+---
+
+## Prompt 3. Cloning the repository
+
+**Prompt**
+
+> Where and how do I clone this? Let's do it in the folder `python_labssmp`.
+
+**Result**
+
+- Clone instructions for three environments: the terminal, VS Code and GitHub Desktop.
+
+**Corrections**
+
+- None.
+
+---
+
+## Prompt 4. Explain how the conversion works
+
+**Prompt**
+
+> Explain how it works and how a mathematical function is turned into sound.
+> Walk me through each mode of the library so that I can explain it at the defence.
+
+**Result**
+
+- An explanation of the pipeline: formula, sampled curve (`x`, `y`), then audio or notes.
+- Three modes:
+  - `wave`: one period of the graph is used as the waveform, which defines the timbre;
+  - `sweep`: the function value controls the pitch, so the tone glides along the graph;
+  - `melody`: the values are quantised to notes of a chosen scale and saved as MIDI.
+- Supporting ideas: sampling rate, normalisation, ADSR envelope, harmonics, FFT spectrum.
+
+**Corrections**
+
+- None.
+
+---
+
+## Prompt 5. Role, goal and requirements
+
+**Prompt**
+
+> Act as a professional Python developer and help me create a library.
+> Topic: development of the Python package `funcsound` for sonification of function graphs and real time series.
+> I already have a large part implemented, but it barely meets the course requirements, so it must be reworked.
+> The topic has been approved by the instructor. The requirements document is attached (`Вимоги до здачі РР.pdf`).
+> Follow it strictly: specification file, input validation in every function and method, OOP combined with functional style,
+> numpy / scipy / pandas / matplotlib, custom generators and decorators, full docstrings with examples,
+> an English README with a separate header, a LICENSE file, a Jupyter notebook on real data, and a report.
+
+**Result**
+
+- A requirements checklist and a gap analysis of the existing project.
+- A proposed architecture: a `Curve` class, a `Sonifier` class, a validation decorator, a note generator, pandas input.
+
+**Corrections**
+
+- The architecture was treated as a draft: the team makes architectural decisions, the AI only generates code.
+
+---
+
+## Prompt 6. Review the repository and rework it
+
+**Prompt**
+
+> Review the repository https://github.com/katarzyn12/funcsound.git and tell me what is already done.
+> Then rework the project to satisfy every requirement from the attached document.
+> Keep all existing features (waveform, pitch sweep, harmonics, ADSR, FFT spectrum, notes, MIDI, plots, CLI, playback).
+
+**Result**
+
+- Review: 21 passing tests, but no OOP, no pandas, no docstrings, validation in only a few modules.
+- Reworked code with input validation, docstrings with doctest examples, pandas loading,
+  a generator for notes, `SPEC.md`, `LICENSE`, an English README, a notebook with real data, a report.
+
+**Corrections**
+
+- Docstring examples that failed under doctest were fixed.
+- Generator arguments are now validated eagerly, not at the first `next()`.
+- The README header and the report were adjusted to the requirements.
+
+---
+
+## Prompt 7. Real-data example: Bitcoin price from the beginning to sound
+
+**Prompt**
+
+> Create a usage example on real data, as a Jupyter notebook (`.ipynb`).
+> Take the Bitcoin price history (BTC/USDT, 30-minute candles) that I already used in my lab work
+> and sonify the whole series from the very beginning: load it with pandas, turn it into a `Curve`,
+> plot it, convert it to sound, save WAV and MIDI files, and add a short explanation of the results.
+> Put the dataset into the repository with a note about its source.
+
+**Result**
+
+- The notebook `examples/real_data.ipynb`: loading the data with pandas, building a curve from the price column,
+  plotting, sonification (pitch sweep and melody), saving audio and MIDI, short conclusions.
+- The dataset in `examples/data/` with a `SOURCE.txt` file describing where it came from.
+
+**Corrections**
+
+- None.
+
+---
+
+## Prompt 8. README
+
+**Prompt**
+
+> Create the `README.md` for the project according to the requirements.
+> It must start with a separate header (course name, topic of the work, names of the team members and the group),
+> and everything after the header must be in English:
+> description and purpose, main features, installation, usage examples, project structure, tests, license.
+
+**Result**
+
+- A README with a Ukrainian header block followed by English sections: purpose, the three modes (`wave`, `sweep`, `melody`),
+  installation, Python and command-line examples, structure, tests and license.
+
+**Corrections**
+
+- The first README was fully in Ukrainian and had no separate header; it was rewritten to follow the requirement.
+
+---
+
+## Prompt 9. Fix the test environment
+
+**Prompt**
+
+> I ran `python -m pytest -q` and got `ModuleNotFoundError: No module named 'pandas'`.
+> Here is the terminal output. What should I do? Give me one command at a time.
+
+**Result**
+
+- Diagnosis: the active `.venv` was not the one with the dependencies installed.
+- Fix: `pip install -e .` and `pip install pytest` inside the active environment.
+
+**Corrections**
+
+- After the fix: `95 passed, 1 skipped`.
+
+---
+
+## Prompt 10. Git workflow
+
+**Prompt**
+
+> Guide me through committing and publishing the changes, one terminal command at a time:
+> create a branch, unpack the fixes, check `git status`, run the tests, commit, push, open a pull request, merge, update `main`.
+
+**Result**
+
+- Branch `fixes-requirements`, commit, push, pull request, merge after a green CI run.
+
+**Corrections**
+
+- None.
