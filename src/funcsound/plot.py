@@ -33,10 +33,16 @@ def plot_curve_with_notes(curve, notes, path=None):
 
     Examples
     --------
-    Save the paired figure with::
-
-        curve = sample_function('sin(x)', 0, 6.28, 200)
-        plot_curve_with_notes(curve, curve_to_notes(curve, n_notes=8), path='notes.png')
+    >>> import os, tempfile
+    >>> from funcsound import curve_to_notes, sample_function
+    >>> curve = sample_function('sin(x)', 0, 6.28, 200)
+    >>> notes = curve_to_notes(curve, n_notes=8)
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = os.path.join(folder, 'notes.png')
+    ...     _ = plot_curve_with_notes(curve, notes, path=target)
+    ...     exists = os.path.exists(target)
+    >>> exists
+    True
     """
     import matplotlib.pyplot as plt
 

@@ -152,9 +152,14 @@ class Sonifier:
 
         Examples
         --------
-        From a repository checkout::
-
-            Sonifier().from_csv('examples/data/btcusdt_30m.csv.gz', 'Close', 'Date')
+        >>> import os, tempfile
+        >>> import pandas as pd
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     target = os.path.join(folder, 'series.csv')
+        ...     pd.DataFrame({'v': [1.0, 2.0, 4.0]}).to_csv(target, index=False)
+        ...     curve = Sonifier().from_csv(target, 'v')
+        >>> len(curve.y)
+        3
         """
         _require_text(value_column, 'value_column')
         if x_column is not None:
@@ -469,9 +474,13 @@ class Sonifier:
 
         Examples
         --------
-        Save from a notebook with::
-
-            Sonifier(8000).save_wav('tone.wav', [0.0, 0.5, 0.0, -0.5])
+        >>> import os, tempfile
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     target = os.path.join(folder, 'tone.wav')
+        ...     saved = Sonifier(8000).save_wav(target, [0.0, 0.5, 0.0, -0.5])
+        ...     exists = os.path.exists(saved)
+        >>> exists
+        True
         """
         if signal is None:
             raise ValueError('signal must not be empty')
@@ -506,11 +515,16 @@ class Sonifier:
 
         Examples
         --------
-        Save a phrase with::
-
-            engine = Sonifier()
-            curve = engine.sample('sin(x)', 0, 6.28, 100)
-            engine.save_midi('song.mid', engine.notes(curve, n_notes=8))
+        >>> import os, tempfile
+        >>> engine = Sonifier()
+        >>> curve = engine.sample('sin(x)', 0, 6.28, 100)
+        >>> phrase = engine.notes(curve, n_notes=8)
+        >>> with tempfile.TemporaryDirectory() as folder:
+        ...     target = os.path.join(folder, 'song.mid')
+        ...     saved = engine.save_midi(target, phrase)
+        ...     exists = os.path.exists(saved)
+        >>> exists
+        True
         """
         _require_real(tempo, 'tempo', minimum=0.0, exclusive_min=True)
         if isinstance(notes, (str, bytes)) or not isinstance(notes, (list, tuple)):

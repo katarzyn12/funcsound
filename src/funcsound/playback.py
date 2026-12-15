@@ -32,9 +32,10 @@ def play(signal, sr=44100, blocking=True):
 
     Examples
     --------
-    Play a short array when the extra is installed::
+    Playback needs an audio device and the optional ``sounddevice``
+    package, so this example is skipped by the test run:
 
-        play([0.0, 0.2, 0.0, -0.2], sr=8000)
+    >>> play([0.0, 0.2, 0.0, -0.2], sr=8000)  # doctest: +SKIP
     """
     signal = _as_1d_float(signal, 'signal')
     sr = _require_int(sr, 'sr', minimum=1)
