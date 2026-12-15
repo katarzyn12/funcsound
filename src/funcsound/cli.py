@@ -30,9 +30,18 @@ def main(argv=None):
 
     Examples
     --------
-    Render a melody from the command line::
+    >>> import os, tempfile
+    >>> with tempfile.TemporaryDirectory() as folder:  # doctest: +ELLIPSIS
+    ...     target = os.path.join(folder, 'song.mid')
+    ...     main(['sin(x)', '--range', '0', '6.28', '--mode', 'melody',
+    ...           '--scale', 'minor', '--out', target])
+    ...     exists = os.path.exists(target)
+    Saved: ...song.mid
+    >>> exists
+    True
 
-        funcsound "sin(x)" --range 0 6.28 --mode melody --scale minor --out song.mid
+    The same call from a shell is ``funcsound "sin(x)" --range 0 6.28
+    --mode melody --scale minor --out song.mid``.
     """
     parser = argparse.ArgumentParser(
         prog='funcsound',

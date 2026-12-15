@@ -84,9 +84,14 @@ def plot_spectrum(signal, sr=44100, fmax=5000, path=None):
 
     Examples
     --------
-    Save a spectrum without opening a window::
-
-        plot_spectrum([0.0, 1.0, 0.0, -1.0], sr=8000, fmax=2000, path='spectrum.png')
+    >>> import os, tempfile
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = os.path.join(folder, 'spectrum.png')
+    ...     freqs, magnitude = plot_spectrum(
+    ...         [0.0, 1.0, 0.0, -1.0], sr=8000, fmax=2000, path=target)
+    ...     exists = os.path.exists(target)
+    >>> exists
+    True
     """
     import matplotlib.pyplot as plt
 

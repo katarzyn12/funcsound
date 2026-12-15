@@ -1,8 +1,8 @@
-# Subject: Programming in Python
+# Спеціальні мови програмування
 
-**Coursework topic:** Development of the Python package funcsound for sonification of function graphs and real time series
+**Тема розрахункової роботи:** Розробка Python-пакета funcsound для соніфікації графіків функцій та реальних часових рядів
 
-**Authors:** Kateryna Nykytyuk; Koshlan Anna-Maria
+**Виконавці:** Никитюк Катерина, Кошлань Анна-Марія, група СА-21
 
 ---
 
@@ -13,6 +13,7 @@ One period of the series can become a timbre, the series can drive a pitch glide
 The same numbers can be summarized and plotted, so a notebook can show the shape and the sound together.
 
 The design is written in [SPEC.md](SPEC.md). The original coursework brief is in `requirements.md`.
+The prompts used to plan and review the package are listed in [docs/prompts.md](docs/prompts.md).
 
 ## Install
 

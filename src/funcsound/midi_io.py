@@ -38,9 +38,14 @@ def write_midi(path, notes, tempo=120):
 
     Examples
     --------
-    A two-note phrase can be written with::
-
-        write_midi('phrase.mid', [Note(60, 0.0, 0.5), Note(64, 0.5, 0.5)])
+    >>> import os, tempfile
+    >>> phrase = [Note(60, 0.0, 0.5), Note(64, 0.5, 0.5)]
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = os.path.join(folder, 'phrase.mid')
+    ...     saved = write_midi(target, phrase)
+    ...     size = os.path.getsize(saved)
+    >>> size > 0
+    True
     """
     path = str(_output_path(_require_path(path, 'path')))
     _require_parent(path)

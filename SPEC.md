@@ -145,6 +145,8 @@ the license, and the notebook.
 The sources in `src/funcsound` were generated from this specification and then
 checked with `pytest`. Fixes stay in the same modules rather than in a second
 copy of the API.
+The prompts and the corrections made along the way are recorded in
+`docs/prompts.md`.
 
 ## Out of scope
 

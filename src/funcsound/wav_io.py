@@ -38,9 +38,13 @@ def write_wav(path, signal, sr=44100):
 
     Examples
     --------
-    A short tone can be saved with::
-
-        write_wav('tone.wav', [0.0, 0.5, 0.0, -0.5], sr=8000)
+    >>> import os, tempfile
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = os.path.join(folder, 'tone.wav')
+    ...     saved = write_wav(target, [0.0, 0.5, 0.0, -0.5], sr=8000)
+    ...     size = os.path.getsize(saved)
+    >>> size > 44
+    True
     """
     path = str(_output_path(_require_path(path, 'path')))
     _require_parent(path)

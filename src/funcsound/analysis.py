@@ -118,9 +118,19 @@ def load_series(path, value_column, x_column=None):
 
     Examples
     --------
-    Load the bundled BTCUSDT candles from a clone of this repository::
+    >>> import os, tempfile
+    >>> import pandas as pd
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     target = os.path.join(folder, 'series.csv')
+    ...     pd.DataFrame({'t': [0, 1, 2], 'v': [1.0, 3.0, 2.0]}).to_csv(
+    ...         target, index=False)
+    ...     curve = load_series(target, 'v', 't')
+    >>> curve.y.tolist()
+    [1.0, 3.0, 2.0]
 
-        load_series('examples/data/btcusdt_30m.csv.gz', 'Close', 'Date')
+    The bundled BTCUSDT candles can be loaded from a clone of this
+    repository with ``load_series('examples/data/btcusdt_30m.csv.gz',
+    'Close')``.
     """
     path = _require_path(path, 'path')
     file_path = Path(path)

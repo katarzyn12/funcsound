@@ -70,10 +70,11 @@ def iter_samples(expr, x_min, x_max, n=1000):
     n : int, optional
         Number of samples. Must be at least 2.
 
-    Yields
-    ------
-    tuple of float
-        One sample position and its function value.
+    Returns
+    -------
+    iterator of tuple of float
+        Lazily produced sample positions and function values. The arguments
+        are validated when this function is called, not on first iteration.
 
     Raises
     ------
@@ -87,7 +88,19 @@ def iter_samples(expr, x_min, x_max, n=1000):
     >>> pairs = list(iter_samples('x', 0, 1, 2))
     >>> pairs[0]
     (0.0, 0.0)
+
+    Invalid arguments are rejected immediately:
+
+    >>> iter_samples('x', 1, 0)
+    Traceback (most recent call last):
+        ...
+    ValueError: x_min must be less than x_max
     """
     curve = sample_function(expr, x_min, x_max, n)
+    return _pairs(curve)
+
+
+def _pairs(curve):
+    """Yield ``(x, y)`` pairs of a curve as plain floats."""
     for x_value, y_value in zip(curve.x, curve.y):
         yield float(x_value), float(y_value)

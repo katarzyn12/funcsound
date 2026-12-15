@@ -25,10 +25,11 @@ def iter_notes(curve, n_notes=16, root=60, scale='major', octaves=2, note_len=0.
     note_len : float, optional
         Length of each note in seconds. Notes are placed back to back.
 
-    Yields
-    ------
-    Note
-        The next note in time order.
+    Returns
+    -------
+    iterator of Note
+        Lazily produced notes in time order. The arguments are validated
+        when this function is called, not on first iteration.
 
     Raises
     ------
@@ -43,6 +44,13 @@ def iter_notes(curve, n_notes=16, root=60, scale='major', octaves=2, note_len=0.
     >>> notes = list(iter_notes(curve, n_notes=2, scale='major', octaves=1, note_len=0.5))
     >>> [note.pitch for note in notes]
     [60, 71]
+
+    Invalid arguments are rejected immediately:
+
+    >>> iter_notes(curve, n_notes=0)
+    Traceback (most recent call last):
+        ...
+    ValueError: n_notes must be >= 1
     """
     if not isinstance(curve, Curve):
         raise TypeError('curve must be a Curve')
@@ -56,6 +64,11 @@ def iter_notes(curve, n_notes=16, root=60, scale='major', octaves=2, note_len=0.
     y = (y - y.min()) / (span if span > 0 else 1.0)
     last = len(pitches) - 1
     degrees = np.clip(np.round(y * last), 0, last).astype(int)
+    return _emit_notes(degrees, pitches, note_len)
+
+
+def _emit_notes(degrees, pitches, note_len):
+    """Yield back-to-back notes for the given scale degrees."""
     for index, degree in enumerate(degrees):
         yield Note(pitches[int(degree)], index * note_len, note_len)
 
