@@ -152,10 +152,12 @@ def check_bounds(lower, upper):
     """
 
     def decorator(fn):
+        """Wrap fn with the bound check."""
         signature = inspect.signature(fn)
 
         @wraps(fn)
         def wrapper(*args, **kwargs):
+            """Validate the two bounds, then call fn."""
             bound = signature.bind(*args, **kwargs)
             bound.apply_defaults()
             lo = bound.arguments[lower]
